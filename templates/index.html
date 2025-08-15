@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Titanic Survival Predictor</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+      }
+      label {
+        display: block;
+        margin: 5px 0;
+      }
+      input,
+      select {
+        margin-bottom: 10px;
+      }
+      #result {
+        margin-top: 20px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Titanic Survival Predictor</h1>
+    <p>
+      Enter passenger details below and click "Predict" to see survival
+      prediction.
+    </p>
+    <form id="predict-form">
+      <label
+        >Pclass: <input type="number" id="pclass" value="3" min="1" max="3"
+      /></label>
+      <label
+        >Sex:
+        <select id="sex">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </label>
+      <label>Age: <input type="number" id="age" step="0.1" /></label>
+      <label
+        >Siblings/Spouses: <input type="number" id="sibsp" value="0"
+      /></label>
+      <label
+        >Parents/Children: <input type="number" id="parch" value="0"
+      /></label>
+      <label
+        >Fare: <input type="number" id="fare" step="0.01" value="0.0"
+      /></label>
+      <label
+        >Embarked:
+        <select id="embarked">
+          <option value="">Unknown</option>
+          <option value="C">C</option>
+          <option value="Q">Q</option>
+          <option value="S">S</option>
+        </select>
+      </label>
+      <button type="submit">Predict</button>
+    </form>
+    <h2 id="result"></h2>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
